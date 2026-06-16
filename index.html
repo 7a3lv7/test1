@@ -111,6 +111,12 @@
             font-size: 16px;
         }
 
+        /* ===== 已完成状态 ===== */
+        .task-completed .task-text {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
         /* ===== 按钮通用样式 ===== */
         .task-item button {
             padding: 6px 14px;
@@ -294,6 +300,30 @@
 
                 // 从任务列表中移除这个任务项
                 taskItem.remove();
+            }
+        });
+
+        // 10. 完成/取消功能：切换任务的完成状态（toggle）
+        taskList.addEventListener('click', function (event) {
+            var clickedElement = event.target;
+
+            // 判断被点击的是否是"完成"按钮
+            if (clickedElement.classList.contains('btn-done')) {
+                // 找到按钮所属的任务项
+                var taskItem = clickedElement.closest('.task-item');
+
+                // 检查当前是否已处于完成状态
+                var isCompleted = taskItem.classList.contains('task-completed');
+
+                if (isCompleted) {
+                    // 如果已完成 → 取消完成状态
+                    taskItem.classList.remove('task-completed');
+                    clickedElement.textContent = '完成';
+                } else {
+                    // 如果未完成 → 标记为已完成
+                    taskItem.classList.add('task-completed');
+                    clickedElement.textContent = '取消';
+                }
             }
         });
     </script>
