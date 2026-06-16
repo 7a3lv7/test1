@@ -15,7 +15,7 @@
         /* ===== 页面基础样式 ===== */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-            background-color: #F5F6FA;
+            background-color: #f5f5f5;
             color: #333333;
             display: flex;
             justify-content: center;
@@ -35,13 +35,14 @@
             font-size: 28px;
             font-weight: 700;
             margin-bottom: 24px;
+            color: #1e293b;
         }
 
         /* ===== 卡片通用样式 ===== */
         .card {
             background-color: #FFFFFF;
             border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
             padding: 20px;
             margin-bottom: 16px;
         }
@@ -56,31 +57,37 @@
             flex: 1;
             padding: 12px 16px;
             font-size: 16px;
-            border: 2px solid #E8E8E8;
+            border: 2px solid #e5e7eb;
             border-radius: 8px;
             outline: none;
-            transition: border-color 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background-color: #f9fafb;
         }
 
         .input-row input[type="text"]:focus {
-            border-color: #4CAF50;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
         }
 
         /* ===== 添加按钮 ===== */
         .btn-add {
-            background-color: #4CAF50;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
             color: #FFFFFF;
             padding: 12px 24px;
             border: none;
             border-radius: 8px;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s ease;
+            transition: all 0.2s ease;
             white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
         }
 
         .btn-add:hover {
-            background-color: #43A047;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
         }
 
         /* ===== 任务列表 ===== */
@@ -92,7 +99,7 @@
             display: flex;
             align-items: center;
             padding: 16px 20px;
-            border-bottom: 1px solid #F0F0F0;
+            border-bottom: 1px solid #f3f4f6;
         }
 
         .task-item:last-child {
@@ -117,26 +124,26 @@
 
         /* ===== 完成按钮 ===== */
         .btn-done {
-            color: #4CAF50;
-            background-color: #E8F5E9;
-            border-color: #C8E6C9;
+            color: #3b82f6;
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
         }
 
         .btn-done:hover {
-            background-color: #C8E6C9;
-            border-color: #A5D6A7;
+            background-color: #dbeafe;
+            border-color: #93c5fd;
         }
 
         /* ===== 删除按钮 ===== */
         .btn-delete {
-            color: #E57373;
-            background-color: #FFEBEE;
-            border-color: #FFCDD2;
+            color: #ef4444;
+            background-color: #fef2f2;
+            border-color: #fecaca;
         }
 
         .btn-delete:hover {
-            background-color: #FFCDD2;
-            border-color: #EF9A9A;
+            background-color: #fee2e2;
+            border-color: #fca5a5;
         }
 
         /* ===== 响应式设计（窄屏适配） ===== */
@@ -215,5 +222,80 @@
             </ul>
         </div>
     </div>
+
+    <!-- ==================== JavaScript 功能 ==================== -->
+    <script>
+        // 1. 获取页面中需要用到的元素
+        var taskInput = document.querySelector('.input-row input[type="text"]');
+        var addButton = document.querySelector('.btn-add');
+        var taskList = document.querySelector('.task-list');
+
+        // 2. 给"添加"按钮绑定点击事件
+        addButton.addEventListener('click', function () {
+            // 获取输入框内容，去除首尾空格
+            var taskText = taskInput.value.trim();
+
+            // 如果输入为空，不执行任何操作
+            if (taskText === '') {
+                return;
+            }
+
+            // 3. 创建新的任务项（li）
+            var newTaskItem = document.createElement('li');
+            newTaskItem.className = 'task-item';
+
+            // 创建任务文字（span）
+            var taskTextSpan = document.createElement('span');
+            taskTextSpan.className = 'task-text';
+            taskTextSpan.textContent = taskText;
+
+            // 创建"完成"按钮
+            var doneButton = document.createElement('button');
+            doneButton.className = 'btn-done';
+            doneButton.textContent = '完成';
+
+            // 创建"删除"按钮
+            var deleteButton = document.createElement('button');
+            deleteButton.className = 'btn-delete';
+            deleteButton.textContent = '删除';
+
+            // 4. 将文字和按钮组装到任务项中
+            newTaskItem.appendChild(taskTextSpan);
+            newTaskItem.appendChild(doneButton);
+            newTaskItem.appendChild(deleteButton);
+
+            // 5. 将新任务项添加到任务列表末尾
+            taskList.appendChild(newTaskItem);
+
+            // 6. 清空输入框
+            taskInput.value = '';
+
+            // 7. 让输入框重新获得焦点，方便连续输入
+            taskInput.focus();
+        });
+
+        // 8. 附加功能：按回车键也可以添加任务
+        taskInput.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                // 触发添加按钮的点击事件
+                addButton.click();
+            }
+        });
+
+        // 9. 删除功能：使用事件委托监听整个任务列表
+        taskList.addEventListener('click', function (event) {
+            // event.target 是实际被点击的元素
+            var clickedElement = event.target;
+
+            // 判断被点击的是否是"删除"按钮
+            if (clickedElement.classList.contains('btn-delete')) {
+                // 从删除按钮向上找到它所属的任务项（li）
+                var taskItem = clickedElement.closest('.task-item');
+
+                // 从任务列表中移除这个任务项
+                taskItem.remove();
+            }
+        });
+    </script>
 </body>
 </html>
